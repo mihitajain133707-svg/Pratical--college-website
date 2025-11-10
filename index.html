@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marwadi Campus - Demo Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f7fb;
+        }
+
+        .header-bg {
+            background: linear-gradient(90deg, #fff8e1 40%, #e2eff7 100%);
+            padding: 22px 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 21px;
+        }
+
+        .custom-card img {
+            height: 130px;
+            object-fit: cover;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        .campus-slider img {
+            height: 350px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 16px;
+           
+        }
+
+        .offcanvas-custom {
+            min-width: 300px;
+        }
+
+        .footer {
+            background: #f4eedd;
+            font-size: 15px;
+            color: #584d2d;
+            padding-top: 38px;
+        }
+    
+
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .footer-links a {
+            color: #6b5d31;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-title {
+            font-weight: 700;
+        }
+
+        .navbar {
+            background: #fffbe8;
+        }
+        form input, form textarea {
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+form .btn-warning {
+    background-color: #ffcc00;
+    border: none;
+    font-weight: 600;
+}
+
+form .btn-warning:hover {
+    background-color: #ffb700;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg shadow">
+        <div class="container">
+            <!-- Change image src -->
+            <img src="Images/R.png" alt="Alternative Logo" style="height:45px;">
+            <a href="#" class="navbar-brand ms-2 fw-bold">Marwadi University</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuOffcanvas"
+                aria-controls="menuOffcanvas">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="#programmes" class="nav-link">Courses</a></li>
+                    <li class="nav-item"><a href="#campuslife" class="nav-link">Campus Life</a></li>
+                    <li class="nav-item"><a href="#stories" class="nav-link">Stories</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-item"><button class="btn btn-warning ms-3" data-bs-toggle="modal"
+                            data-bs-target="#applyModal">Apply Now</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="menuOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <a href="#programmes" class="mb-2">Courses</a>
+            <a href="#campuslife" class="mb-2">Campus Life</a>
+            <a href="#stories" class="mb-2">Stories</a>
+            <a href="#about" class="mb-2">About</a>
+            <a href="#contact" class="mb-2">Contact</a>
+            <button class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#applyModal">Apply Now</button>
+        </div>
+    </div>
+
+    <!-- Modal for Apply Now -->
+    <div class="modal fade" id="applyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Apply for Admission</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Fill the quick form to start your journey at Marwadi Campus.</p>
+                    <input type="text" class="form-control mb-2" placeholder="Your Name">
+                    <input type="email" class="form-control mb-2" placeholder="Email">
+                    <button class="btn btn-success w-100">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Main Banner -->
+<!-- <div class="header-bg text-center">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 py-2">
+        
+      <div class="col-md-6 d-flex flex-column justify-content-center pe-4 text-md-start text-center">
+  <h1 class="fw-bold">Discover Your Future at Marwadi</h1>
+  <p class="lead">A place for creative learning, career excellence and dynamic campus life.</p>
+</div>
+
+      </div> -->
+      <!-- <div class="col-md-6 d-flex justify-content-center gap-2">
+        <img src="Images/2.png" alt="Main banner" class="rounded shadow" style="width: 250px; height: auto;">
+        <img src="Images/3.png" alt="Additional banner 1" class="rounded shadow" style="width: 250px; height: auto;">
+        <img src="Images/1.png" alt="Additional banner 2" class="rounded shadow" style="width: 250px; height: auto;">
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- Programmes Slider Section -->
+<!-- <section id="programmes" class="py-5">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Courses Offered</h2> -->
+
+    <!-- Bootstrap Carousel -->
+    <!-- <div id="coursesCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner"> -->
+
+        <!-- Slide 1 -->
+        <!-- <div class="carousel-item active">
+          <div class="d-flex flex-column align-items-center">
+            <img src="Images/1.png" class="d-block rounded shadow" style="height:250px; width:auto;" alt="B.Tech">
+            <h4 class="mt-3 fw-bold text-primary">B.Tech</h4>
+            <p class="text-center">Specializations in CSE, Mechanical, Civil, IT, ECE, and more.</p>
+            <button class="btn btn-outline-primary" data-bs-toggle="offcanvas" data-bs-target="#offBTech">Know More</button>
+          </div>
+        </div> -->
+
+        <!-- Slide 2 -->
+        <!-- <div class="carousel-item">
+          <div class="d-flex flex-column align-items-center">
+            <img src="Images/2.png" class="d-block rounded shadow" style="height:250px; width:auto;" alt="MBA">
+            <h4 class="mt-3 fw-bold text-success">MBA</h4>
+            <p class="text-center">Streams in HR, Marketing, IT, Finance, and more.</p>
+            <button class="btn btn-outline-success" data-bs-toggle="offcanvas" data-bs-target="#offMBA">Know More</button>
+          </div>
+        </div> -->
+
+        <!-- Slide 3 -->
+        <!-- <div class="carousel-item">
+          <div class="d-flex flex-column align-items-center">
+            <img src="Images/3.png" class="d-block rounded shadow" style="height:250px; width:auto;" alt="Pharmacy">
+            <h4 class="mt-3 fw-bold text-warning">Pharmacy</h4>
+            <p class="text-center">Courses in BPharm, MPharm, Pharmacology, Chemistry, etc.</p>
+            <button class="btn btn-outline-warning" data-bs-toggle="offcanvas" data-bs-target="#offPharma">Know More</button>
+          </div>
+        </div> -->
+        <section class="header-bg py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Left side: Discover section -->
+      <div class="col-md-6 text-md-start text-center">
+        <h1 class="fw-bold mb-3">Discover Your Future at Marwadi</h1>
+        <p class="lead mb-4">A place for creative learning, career excellence and dynamic campus life.</p>
+        <button class="btn btn-warning">Apply Now</button>
+      </div>
+
+      <!-- Right side: Courses Offered slider -->
+      <div class="col-md-6">
+        <div id="coursesCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active text-center">
+              <img src="Images/1.png" class="d-block rounded shadow mx-auto" style="height:300px;" alt="B.Tech">
+              <h4 class="mt-3 fw-bold text-primary">B.Tech</h4>
+              <p>Specializations in CSE, Mechanical, Civil, IT, ECE, and more.</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item text-center">
+              <img src="Images/2.png" class="d-block rounded shadow mx-auto" style="height:300px;" alt="MBA">
+              <h4 class="mt-3 fw-bold text-success">MBA</h4>
+              <p>Streams in HR, Marketing, IT, Finance, and more.</p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item text-center">
+              <img src="Images/3.png" class="d-block rounded shadow mx-auto" style="height:300px;" alt="Pharmacy">
+              <h4 class="mt-3 fw-bold text-warning">Pharmacy</h4>
+              <p>Courses in BPharm, MPharm, Pharmacology, Chemistry, etc.</p>
+            </div>
+          </div>
+
+          <!-- Carousel controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#coursesCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#coursesCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Programmes (Cards with Offcanvas details) -->
+  <div id="programmes" class="container my-5">
+  <h2 class="section-title text-center">Courses Offered</h2>
+  <div class="row row-cols-2 row-cols-md-4 g-3">
+    <div class="col">
+      <div class="card h-100 text-center custom-card">
+        <div class="card-body pt-4 pb-4 d-flex align-items-center justify-content-center" style="height:120px;">
+          <button data-bs-toggle="offcanvas" data-bs-target="#offBTech" class="btn btn-outline-primary w-100">B.Tech</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 text-center custom-card">
+        <div class="card-body pt-4 pb-4 d-flex align-items-center justify-content-center" style="height:120px;">
+          <button data-bs-toggle="offcanvas" data-bs-target="#offMBA" class="btn btn-outline-success w-100">MBA</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 text-center custom-card">
+        <div class="card-body pt-4 pb-4 d-flex align-items-center justify-content-center" style="height:120px;">
+          <button data-bs-toggle="offcanvas" data-bs-target="#offPharma" class="btn btn-outline-warning w-100">Pharmacy</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 text-center custom-card">
+        <div class="card-body pt-4 pb-4 d-flex align-items-center justify-content-center" style="height:120px;">
+          <button data-bs-toggle="offcanvas" data-bs-target="#offArts" class="btn btn-outline-info w-100">Arts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas details (unchanged, keep as before) -->
+  <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offBTech">
+    <div class="offcanvas-header"><h5>B.Tech Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">Specializations: CSE, Mech, Civil, ECE, IT, more.</div>
+  </div>
+  <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offMBA">
+    <div class="offcanvas-header"><h5>MBA Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">Streams: HR, Marketing, IT, Finance, more.</div>
+  </div>
+  <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offPharma">
+    <div class="offcanvas-header"><h5>Pharmacy Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">BPharm, MPharm, Pharmacology, Chem.</div>
+  </div>
+  <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offArts">
+    <div class="offcanvas-header"><h5>Arts Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body">BA, BFA, Literature, History, more.</div>
+  </div>
+</div>
+
+        <!-- Offcanvas details -->
+        <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offBTech">
+            <div class="offcanvas-header">
+                <h5>B.Tech Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">Specializations: CSE, Mech, Civil, ECE, IT, more.</div>
+        </div>
+        <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offMBA">
+            <div class="offcanvas-header">
+                <h5>MBA Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">Streams: HR, Marketing, IT, Finance, more.</div>
+        </div>
+        <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offPharma">
+            <div class="offcanvas-header">
+                <h5>Pharmacy Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">BPharm, MPharm, Pharmacology, Chem.</div>
+        </div>
+        <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offArts">
+            <div class="offcanvas-header">
+                <h5>Arts Program</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">BA, BFA, Literature, History, more.</div>
+        </div>
+    </div>
+
+   
+        <!-- Accordion campus features -->
+        <!-- <div class="accordion" id="campusAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#accom" aria-expanded="true">Student Accommodation</button></h2>
+                <div id="accom" class="accordion-collapse collapse show">
+                    <div class="accordion-body">Modern hostels, secure and comfortable.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#sports" aria-expanded="false">Sports
+                        Facilities</button></h2>
+                <div id="sports" class="accordion-collapse collapse">
+                    <div class="accordion-body">Grounds, courts, training & tournaments.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#clubs" aria-expanded="false">Student Clubs</button>
+                </h2>
+                <div id="clubs" class="accordion-collapse collapse">
+                    <div class="accordion-body">Tech, arts, coding, hobbies – join & lead.</div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#fest" aria-expanded="false">Festivals &
+                        Events</button></h2>
+                <div id="fest" class="accordion-collapse collapse">
+                    <div class="accordion-body">Yearly cultural fests, competitions, music.</div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Campus Life Section -->
+<section id="campuslife" class="py-5" style="background-color: #fff;">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Campus Life</h2>
+
+    <div class="accordion" id="campusAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+            data-bs-target="#accom" aria-expanded="true">
+            Student Accommodation
+          </button>
+        </h2>
+        <div id="accom" class="accordion-collapse collapse show">
+          <div class="accordion-body">Modern hostels, secure and comfortable.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#sports" aria-expanded="false">
+            Sports Facilities
+          </button>
+        </h2>
+        <div id="sports" class="accordion-collapse collapse">
+          <div class="accordion-body">Grounds, courts, training & tournaments.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#clubs" aria-expanded="false">
+            Student Clubs
+          </button>
+        </h2>
+        <div id="clubs" class="accordion-collapse collapse">
+          <div class="accordion-body">Tech, arts, coding, hobbies – join & lead.</div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#fest" aria-expanded="false">
+            Festivals & Events
+          </button>
+        </h2>
+        <div id="fest" class="accordion-collapse collapse">
+          <div class="accordion-body">Yearly cultural fests, competitions, music.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Stories Section (Cards) -->
+  <div class="container py-5">
+    <h2 class="section-title text-center">Stories of Excellence</h2>
+    <div class="row justify-content-center g-4">
+      <div class="col-md-4">
+        <div class="card p-3 testimony-card">
+          <p>“My journey in Marwadi University has helped me grow in academics and personality. Great staff, nice campus!”</p>
+          <div class="fw-bold">Yash Kumar</div>
+          <div class="text-muted small">B.Pharm</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 testimony-card">
+          <p>“Excellent infrastructure, sports, fests and clubs make campus life fun and enriching. The placement support was fantastic!”</p>
+          <div class="fw-bold">Amit Patel</div>
+          <div class="text-muted small">B.Tech</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <!-- About Section (Simple Modal) -->
+    <div id="about" class="container my-5 text-center">
+        <h2 class="section-title">About Marwadi Campus</h2>
+        <button class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#aboutModal">Read More</button>
+    </div>
+    <div class="modal fade" id="aboutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">About Us</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Marwadi Campus is ranked among Gujarat’s leading institutions for quality education, placements,
+                        research, and technology.</p>
+                    <ul>
+                        <li>NAAC A+ Accredited</li>
+                        <li>Tier-1 NBA</li>
+                        <li>Global Alliances</li>
+                        <li>Great campus life & events</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Form Section -->
+<div id="contact" class="container my-5">
+  <h2 class="section-title text-center">Get in Touch</h2>
+  <p class="text-center mb-4">We’d love to hear from you! Fill out the form below and we’ll get back to you soon.</p>
+  
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <form class="p-4 bg-white shadow rounded">
+        <div class="mb-3">
+          <label for="name" class="form-label fw-semibold">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label fw-semibold">Message</label>
+          <textarea id="message" class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            < class="row">
+                <!-- Quick Links -->
+                <div class="col-md-3 mb-2">
+                    <div class="footer-title">Quick Links</div>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#">FAQs</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Academic Calendar</a>
+                        <a href="#">Annual Report</a>
+                        <a href="#">Campus Map</a>
+                    </div>
+                </div>
+                <!-- Downloads & Cells -->
+                <div class="col-md-3 mb-2">
+                    <div class="footer-title">Downloads</div>
+                    <div class="footer-links d-flex flex-column">
+                        <a href="#">Brochure</a>
+                        <a href="#">MU Statutes</a>
+                        <a href="#">Placement Cell</a>
+                        <a href="#">Women Cell</a>
+                        <a href="#">Equal Opportunity</a>
+                    </div>
+                </div>
+                <!-- Contact -->
+                <div class="col-md-3 mb-2">
+                    <div class="footer-title">Contact Us</div>
+                    Rajkot-Morbi Road, Rajkot<br>
+                    Gujarat, India<br>
+                    <span>📧</span> campus@myuniversity.ac.in<br>
+                    <span>📞</span> +91 2910-567890
+                </div>
+                <!-- Social & App links -->
+               
+                
+            </div>
+            <div class="text-center mt-4">&copy; 2025 Marwadi Campus - Student Demo Project</div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
